@@ -1,0 +1,12 @@
+标题一：我的第一个ZHMD
+
+试一试段落
+
+插入代码（stamon）：
+@stdio.stm
+
+function main(argv, args)
+    Print("Hello world!")
+    return 0
+end
+插入完毕。
