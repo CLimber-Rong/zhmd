@@ -1,5 +1,6 @@
 import re
 from pathlib import Path
+import markdown
 
 import code_highlight
 
@@ -10,7 +11,7 @@ class ZHMDCompiler:
     TITLE_3 = "(标题3：|标题三：)(.*)$"
     TITLE_4 = "(标题4：|标题四：)(.*)$"
     TITLE_5 = "(标题5：|标题五：)(.*)$"
-    DIV_LINE = "——分割线———\\s*$"
+    DIV_LINE = "——分割线——\\s*$"
     LIST = "要点：(.*)$"
     BLOCK = "区块：(.*)$"
     CODE_START = "插入代码\\s*（(.*)）：\\s*$"
@@ -24,9 +25,10 @@ class ZHMDCompiler:
     highlight_setting = {}               # 高亮配置
 
     NoneTypeCodeHighLightSetting = {    # 无类型代码，全部黑色
-        "regex": "(.*|\\n)",            # 匹配任意包括换行符的字符
+        "style": "face=\"Consolas\" size=2",
+        "regex": "(.|\\n)*",            # 匹配任意包括换行符的字符
         "groups": {
-            "1": "color=White"
+            "0": "color=\"Black\""
         }
     }
 
@@ -59,7 +61,7 @@ class ZHMDCompiler:
             line = line[space.span()[1]:]
             result += self.ParseStatement(line)
             result += "\n"
-        return result
+        return markdown.markdown(result)
 
     def ParseStatement(self, statement: str) -> str:
         if len(statement) >= 1 and statement[0] == '\\':
@@ -68,23 +70,23 @@ class ZHMDCompiler:
 
         matchObj = re.match(self.TITLE_1, statement)
         if matchObj != None:
-            return "# " + matchObj.group(2)
+            return "# " + matchObj.group(2) + "<br/>"
 
         matchObj = re.match(self.TITLE_2, statement)
         if matchObj != None:
-            return "## " + matchObj.group(2)
+            return "## " + matchObj.group(2) + "<br/>"
 
         matchObj = re.match(self.TITLE_3, statement)
         if matchObj != None:
-            return "### " + matchObj.group(2)
+            return "### " + matchObj.group(2) + "<br/>"
 
         matchObj = re.match(self.TITLE_4, statement)
         if matchObj != None:
-            return "#### " + matchObj.group(2)
+            return "#### " + matchObj.group(2) + "<br/>"
 
         matchObj = re.match(self.TITLE_5, statement)
         if matchObj != None:
-            return "##### " + matchObj.group(2)
+            return "##### " + matchObj.group(2) + "<br/>"
 
         matchObj = re.match(self.DIV_LINE, statement)
         if matchObj != None:
@@ -101,31 +103,36 @@ class ZHMDCompiler:
         matchObj = re.match(self.CODE_START, statement)
         if matchObj != None:
             if self.isCodeEnd() is True:
-                return ''           # 错误，没有写插入完毕
+                return ''           # 没有写插入完毕
 
             code_type = matchObj.group(1)       # 代码类型
             highlight_info = None               # 高亮信息
 
-            if (code_type in self.highlight_setting) is False:
+            if (code_type not in self.highlight_setting) is True:
                 # 没有进行配置的代码，默认按照NoneTypeCodeHighLightSetting
                 highlight_info = self.NoneTypeCodeHighLightSetting
-
-            highlight_info = self.highlight_setting[code_type]
+            else:
+                highlight_info = self.highlight_setting[code_type]
             # 获取需要渲染的代码
             code = ''
             tmp = self.getCodeLine()
-            while re.match(self.CODE_END, tmp) == None:
+            flag = True
+            while (re.match(self.CODE_END, tmp) == None) and (flag is True):
                 code += tmp + '\n'
                 if self.isCodeEnd() is False:
                     tmp = self.getCodeLine()
+                else:
+                    flag = False
+                
             # 开始进行高亮渲染
             hl = code_highlight.ZHMDCodeHighLight(
                 highlight_info["groups"], highlight_info["regex"], code)
-            return '\n' + "<div style=\"background: #F8F8F8; " + \
+            return "" + \
+                "<div style=\"background: #F8F8F8; " + \
                 "border: 1px #CCCCCC solid; padding-left: 10px; " + \
-                "padding-top: 10px;; border-radius: 5px;\">" + \
+                "padding-top: 10px; border-radius: 5px;\">" + \
                 "<font " + highlight_info["style"] + ">" + \
-                hl.getHighLightHTML() + "</font></div>" + '\n'
+                hl.getHighLightHTML() + "</font></div>"
 
         matchObj = re.match(self.LINK, statement)
         if matchObj != None:
@@ -146,8 +153,11 @@ class ZHMDCompiler:
             code = codefile.read()
             highlight_info = None
 
-            if (codetype in self.highlight_setting) is False:
+            if (code_type not in self.highlight_setting) is True:
+                # 没有进行配置的代码，默认按照NoneTypeCodeHighLightSetting
                 highlight_info = self.NoneTypeCodeHighLightSetting
+            else:
+                highlight_info = self.highlight_setting[code_type]
 
             highlight_info = self.highlight_setting[codetype]
             hl = code_highlight.ZHMDCodeHighLight(

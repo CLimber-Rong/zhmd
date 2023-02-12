@@ -1,0 +1,13 @@
+标题一：如何运行ZHMD
+你可以输入以下指令执行：
+插入代码（命令行）：
+pip install pyqt5
+pip install pyqt5-tools
+pip install re
+pip install json
+pip install pathlib
+pip install markdown
+python main.py
+插入完毕。
+<br/><br/>
+当然，如果运行平台是Win32，你还可以双击运行bin目录下的zhmd.exe

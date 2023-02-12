@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
+ <class>Editor</class>
+ <widget class="QMainWindow" name="Editor">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -23,7 +23,7 @@
          <widget class="QPlainTextEdit" name="CodePlainTextEdit"/>
         </item>
         <item>
-         <widget class="QPlainTextEdit" name="showPlainTextEdit"/>
+         <widget class="QTextBrowser" name="ShowTextBrowser"/>
         </item>
        </layout>
       </item>
@@ -43,31 +43,46 @@
      <height>26</height>
     </rect>
    </property>
-   <widget class="QMenu" name="FIleMenu">
+   <widget class="QMenu" name="FileMenu">
     <property name="title">
      <string>文件</string>
     </property>
-    <widget class="QMenu" name="menuExport_as_Markdown">
+    <widget class="QMenu" name="menuExport">
      <property name="title">
-      <string>Export</string>
+      <string>导出</string>
      </property>
-     <addaction name="actionas_Markdown"/>
-     <addaction name="actionHTML"/>
+     <addaction name="action_as_Markdown"/>
+     <addaction name="action_as_HTML"/>
     </widget>
     <addaction name="actionSave"/>
     <addaction name="actionOpen"/>
-    <addaction name="menuExport_as_Markdown"/>
+    <addaction name="menuExport"/>
    </widget>
-   <addaction name="FIleMenu"/>
+   <widget class="QMenu" name="menuSetting">
+    <property name="title">
+     <string>设置</string>
+    </property>
+    <widget class="QMenu" name="menuFontSetting">
+     <property name="title">
+      <string>字体设置</string>
+     </property>
+     <addaction name="actionCodeFont"/>
+     <addaction name="actionPreviewFont"/>
+     <addaction name="actionStatusFont"/>
+    </widget>
+    <addaction name="menuFontSetting"/>
+   </widget>
+   <addaction name="FileMenu"/>
+   <addaction name="menuSetting"/>
   </widget>
   <action name="actionSave">
    <property name="text">
-    <string>Save</string>
+    <string>保存</string>
    </property>
   </action>
   <action name="actionOpen">
    <property name="text">
-    <string>Open</string>
+    <string>打开</string>
    </property>
   </action>
   <action name="actionexport_as_HTML">
@@ -75,14 +90,29 @@
     <string>Export as HTML</string>
    </property>
   </action>
-  <action name="actionas_Markdown">
+  <action name="action_as_Markdown">
    <property name="text">
-    <string>Markdown</string>
+    <string>导出为Markdown</string>
    </property>
   </action>
-  <action name="actionHTML">
+  <action name="action_as_HTML">
    <property name="text">
-    <string>HTML</string>
+    <string>导出为HTML</string>
+   </property>
+  </action>
+  <action name="actionCodeFont">
+   <property name="text">
+    <string>代码字体设置</string>
+   </property>
+  </action>
+  <action name="actionPreviewFont">
+   <property name="text">
+    <string>预览字体设置</string>
+   </property>
+  </action>
+  <action name="actionStatusFont">
+   <property name="text">
+    <string>状态栏字体设置</string>
    </property>
   </action>
  </widget>

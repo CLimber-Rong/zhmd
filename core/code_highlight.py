@@ -1,6 +1,4 @@
-import html
 import re
-from unittest import result
 
 
 class ZHMDCodeHighLight:
@@ -22,7 +20,7 @@ class ZHMDCodeHighLight:
         result = result.replace("\"", "&quot;")
         result = result.replace("\'", "&apos;")
         result = result.replace("\t", "&#9;")
-        result = result.replace("\n", "<br>")
+        result = result.replace("\n", "<br></br>")
         return result
 
     def getHighLightHTML(self) -> str:
