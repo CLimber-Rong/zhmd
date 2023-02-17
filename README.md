@@ -1,5 +1,30 @@
-<h1>如何运行ZHMD<br/></h1>
-<p>你可以输入以下指令执行：</p>
-<div style="background: #F8F8F8; border: 1px #CCCCCC solid; padding-left: 10px; padding-top: 10px; border-radius: 5px;"><font face="Consolas" size=2><font color="Black">pip&nbsp;install&nbsp;pyqt5<br></br>pip&nbsp;install&nbsp;pyqt5-tools<br></br>pip&nbsp;install&nbsp;re<br></br>pip&nbsp;install&nbsp;json<br></br>pip&nbsp;install&nbsp;pathlib<br></br>pip&nbsp;install&nbsp;markdown<br></br>python&nbsp;main.py<br></br></font></font></div>
-<p><br/><br/>
-当然，如果运行平台是Win32，你还可以双击运行bin目录下的zhmd.exe</p>
+# ZHMD文档已更新
+
+## 比赛材料虽已提交，但支持仍将继续
+
+虽然我已经将1.2.4版本参赛，但是这并不意味着这个项目将会停更。
+
+相反，我将会继续支持、升级这个项目，ZHMD是一个很好的项目、很好的机会。
+
+我希望能将他做成一个效率工具，而不是一个创意工具。
+
+当然，也少不了你们的支持。
+
+## 接下来，夸夸海口吧！
+## 我们一起来看看后续的版本将会更新哪些东西：
+
+|版本号|更新内容|
+|:--|:--|
+|1.2|修复一些漏洞|
+|1.5|更新个性化系统，让HTML导出、字体定义的风格更加自定义化，同时支持编写Python语法高亮扩展|
+|1.6|添加远程自定义安装系统，用户可以像包管理一样安装服务器预设好的个性化模板|
+|1.7|界面美化，添加安装程序|
+|2.0|添加带入其他ZHMD的语法，并且可以实时侦测文件是否进行循环引用|
+|2.1|添加宏定义功能，并且可以通过宏循环来预渲染，达到简便的目的|
+|2.X|可能将停止支持（其实我是不愿意的，但毕竟还有其他的比赛要参加，我的任务很重）|
+
+说实话，编的挺多的
+
+有没有一种可能，1.5我就举步维艰=(
+
+> ——2023.2.17
